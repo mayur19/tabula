@@ -1,0 +1,64 @@
+{
+  "name": "mini",
+  "tables": [
+    {
+      "name": "Sales",
+      "file": "data/sales.csv",
+      "columns": [
+        {"name": "SaleID", "type": "int"},
+        {"name": "OrderDate", "type": "date"},
+        {"name": "ShipDate", "type": "date"},
+        {"name": "ProductKey", "type": "int"},
+        {"name": "StoreKey", "type": "int"},
+        {"name": "Qty", "type": "int"},
+        {"name": "Amount", "type": "float"},
+        {"name": "Cost", "type": "float"}
+      ]
+    },
+    {
+      "name": "Product",
+      "file": "data/product.csv",
+      "columns": [
+        {"name": "ProductKey", "type": "int"},
+        {"name": "Name", "type": "string"},
+        {"name": "Category", "type": "string"},
+        {"name": "ListPrice", "type": "float"}
+      ]
+    },
+    {
+      "name": "Store",
+      "file": "data/store.csv",
+      "columns": [
+        {"name": "StoreKey", "type": "int"},
+        {"name": "City", "type": "string"},
+        {"name": "Region", "type": "string"}
+      ]
+    },
+    {
+      "name": "Date",
+      "file": "data/date.csv",
+      "columns": [
+        {"name": "Date", "type": "date"},
+        {"name": "Year", "type": "int"},
+        {"name": "Quarter", "type": "int"},
+        {"name": "Month", "type": "int"},
+        {"name": "MonthName", "type": "string"},
+        {"name": "Day", "type": "int"}
+      ]
+    }
+  ],
+  "relationships": [
+    {"from": "Sales[OrderDate]", "to": "Date[Date]", "active": true, "crossFilter": "single"},
+    {"from": "Sales[ShipDate]", "to": "Date[Date]", "active": false, "crossFilter": "single"},
+    {"from": "Sales[ProductKey]", "to": "Product[ProductKey]", "active": true, "crossFilter": "single"},
+    {"from": "Sales[StoreKey]", "to": "Store[StoreKey]", "active": true, "crossFilter": "single"}
+  ],
+  "dateTable": {"table": "Date", "column": "Date"},
+  "measures": [
+    {"table": "Sales", "name": "Total", "expression": "SUM(Sales[Amount])"},
+    {"table": "Sales", "name": "Qty", "expression": "SUM(Sales[Qty])"},
+    {"table": "Sales", "name": "Cost", "expression": "SUM(Sales[Cost])"},
+    {"table": "Sales", "name": "Rows", "expression": "COUNTROWS(Sales)"},
+    {"table": "Sales", "name": "Margin", "expression": "[Total] - [Cost]"}
+  ]
+}

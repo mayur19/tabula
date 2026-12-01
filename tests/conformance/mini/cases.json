@@ -1,0 +1,2780 @@
+{
+  "suite": "mini",
+  "model": "model.json",
+  "tolerance": 5e-07,
+  "cases": [
+    {
+      "id": "BAS-001",
+      "area": "basic",
+      "title": "SUM over a float column",
+      "evaluate": "SUM(Sales[Amount])",
+      "expect": {
+        "rows": [
+          {
+            "keys": [],
+            "value": 218
+          }
+        ]
+      }
+    },
+    {
+      "id": "BAS-002",
+      "area": "basic",
+      "title": "measure reference at top level",
+      "evaluate": "[Total]",
+      "expect": {
+        "rows": [
+          {
+            "keys": [],
+            "value": 218
+          }
+        ]
+      }
+    },
+    {
+      "id": "BAS-003",
+      "area": "basic",
+      "title": "SUM over an int column stays int",
+      "evaluate": "SUM(Sales[Qty])",
+      "expect": {
+        "rows": [
+          {
+            "keys": [],
+            "value": 19
+          }
+        ]
+      }
+    },
+    {
+      "id": "BAS-004",
+      "area": "basic",
+      "title": "COUNTROWS of the fact table",
+      "evaluate": "COUNTROWS(Sales)",
+      "expect": {
+        "rows": [
+          {
+            "keys": [],
+            "value": 9
+          }
+        ]
+      }
+    },
+    {
+      "id": "BAS-005",
+      "area": "basic",
+      "title": "COUNT skips blanks",
+      "evaluate": "COUNT(Sales[Amount])",
+      "expect": {
+        "rows": [
+          {
+            "keys": [],
+            "value": 8
+          }
+        ]
+      }
+    },
+    {
+      "id": "BAS-006",
+      "area": "basic",
+      "title": "MIN skips blanks",
+      "evaluate": "MIN(Sales[Amount])",
+      "expect": {
+        "rows": [
+          {
+            "keys": [],
+            "value": 7
+          }
+        ]
+      }
+    },
+    {
+      "id": "BAS-007",
+      "area": "basic",
+      "title": "MAX",
+      "evaluate": "MAX(Sales[Amount])",
+      "expect": {
+        "rows": [
+          {
+            "keys": [],
+            "value": 50
+          }
+        ]
+      }
+    },
+    {
+      "id": "BAS-008",
+      "area": "basic",
+      "title": "filter on a fact column",
+      "evaluate": "SUM(Sales[Amount])",
+      "filters": [
+        {
+          "column": "Sales[StoreKey]",
+          "values": [
+            1
+          ]
+        }
+      ],
+      "expect": {
+        "rows": [
+          {
+            "keys": [],
+            "value": 94
+          }
+        ]
+      }
+    },
+    {
+      "id": "BAS-009",
+      "area": "basic",
+      "title": "filter keeps a zero quantity row",
+      "evaluate": "SUM(Sales[Qty])",
+      "filters": [
+        {
+          "column": "Sales[ProductKey]",
+          "values": [
+            2
+          ]
+        }
+      ],
+      "expect": {
+        "rows": [
+          {
+            "keys": [],
+            "value": 3
+          }
+        ]
+      }
+    },
+    {
+      "id": "BAS-010",
+      "area": "basic",
+      "title": "COUNTROWS under a filter",
+      "evaluate": "COUNTROWS(Sales)",
+      "filters": [
+        {
+          "column": "Sales[StoreKey]",
+          "values": [
+            2
+          ]
+        }
+      ],
+      "expect": {
+        "rows": [
+          {
+            "keys": [],
+            "value": 4
+          }
+        ]
+      }
+    },
+    {
+      "id": "BAS-011",
+      "area": "basic",
+      "title": "MIN under a filter ignores the blank amount",
+      "evaluate": "MIN(Sales[Amount])",
+      "filters": [
+        {
+          "column": "Sales[StoreKey]",
+          "values": [
+            2
+          ]
+        }
+      ],
+      "expect": {
+        "rows": [
+          {
+            "keys": [],
+            "value": 24
+          }
+        ]
+      }
+    },
+    {
+      "id": "BAS-012",
+      "area": "basic",
+      "title": "group by a fact column",
+      "evaluate": "SUM(Sales[Amount])",
+      "groupBy": [
+        "Sales[StoreKey]"
+      ],
+      "expect": {
+        "rows": [
+          {
+            "keys": [
+              1
+            ],
+            "value": 94
+          },
+          {
+            "keys": [
+              2
+            ],
+            "value": 124
+          }
+        ]
+      }
+    },
+    {
+      "id": "BAS-013",
+      "area": "basic",
+      "title": "SUM over no rows is blank",
+      "evaluate": "SUM(Sales[Amount])",
+      "filters": [
+        {
+          "column": "Sales[ProductKey]",
+          "values": [
+            4
+          ]
+        }
+      ],
+      "expect": {
+        "rows": [
+          {
+            "keys": [],
+            "value": null
+          }
+        ]
+      }
+    },
+    {
+      "id": "BAS-014",
+      "area": "basic",
+      "title": "multi-value filter",
+      "evaluate": "SUM(Sales[Amount])",
+      "filters": [
+        {
+          "column": "Sales[ProductKey]",
+          "values": [
+            1,
+            3
+          ]
+        }
+      ],
+      "expect": {
+        "rows": [
+          {
+            "keys": [],
+            "value": 136
+          }
+        ]
+      }
+    },
+    {
+      "id": "BAS-015",
+      "area": "basic",
+      "title": "nested measure references",
+      "evaluate": "[Margin]",
+      "expect": {
+        "rows": [
+          {
+            "keys": [],
+            "value": 100
+          }
+        ]
+      }
+    },
+    {
+      "id": "BAS-016",
+      "area": "basic",
+      "title": "arithmetic between aggregates per group",
+      "evaluate": "SUM(Sales[Amount]) - SUM(Sales[Cost])",
+      "groupBy": [
+        "Sales[StoreKey]"
+      ],
+      "expect": {
+        "rows": [
+          {
+            "keys": [
+              1
+            ],
+            "value": 46
+          },
+          {
+            "keys": [
+              2
+            ],
+            "value": 54
+          }
+        ]
+      }
+    },
+    {
+      "id": "BAS-017",
+      "area": "basic",
+      "title": "MAX over a date column",
+      "evaluate": "MAX(Sales[OrderDate])",
+      "expect": {
+        "rows": [
+          {
+            "keys": [],
+            "value": "2024-03-20"
+          }
+        ]
+      }
+    },
+    {
+      "id": "BAS-018",
+      "area": "basic",
+      "title": "COUNT per group, orphan key kept as its own group",
+      "evaluate": "COUNT(Sales[Amount])",
+      "groupBy": [
+        "Sales[ProductKey]"
+      ],
+      "expect": {
+        "rows": [
+          {
+            "keys": [
+              1
+            ],
+            "value": 3
+          },
+          {
+            "keys": [
+              2
+            ],
+            "value": 2
+          },
+          {
+            "keys": [
+              3
+            ],
+            "value": 2
+          },
+          {
+            "keys": [
+              9
+            ],
+            "value": 1
+          }
+        ]
+      }
+    },
+    {
+      "id": "BLK-001",
+      "area": "blank",
+      "title": "blank plus a number is the number",
+      "evaluate": "SUM(Sales[Amount]) + 1",
+      "filters": [
+        {
+          "column": "Sales[ProductKey]",
+          "values": [
+            4
+          ]
+        }
+      ],
+      "expect": {
+        "rows": [
+          {
+            "keys": [],
+            "value": 1
+          }
+        ]
+      }
+    },
+    {
+      "id": "BLK-002",
+      "area": "blank",
+      "title": "blank times a number is blank",
+      "evaluate": "SUM(Sales[Amount]) * 2",
+      "filters": [
+        {
+          "column": "Sales[ProductKey]",
+          "values": [
+            4
+          ]
+        }
+      ],
+      "expect": {
+        "rows": [
+          {
+            "keys": [],
+            "value": null
+          }
+        ]
+      }
+    },
+    {
+      "id": "BLK-003",
+      "area": "blank",
+      "title": "blank minus blank is blank",
+      "evaluate": "SUM(Sales[Amount]) - SUM(Sales[Cost])",
+      "filters": [
+        {
+          "column": "Sales[SaleID]",
+          "values": [
+            8
+          ]
+        }
+      ],
+      "expect": {
+        "rows": [
+          {
+            "keys": [],
+            "value": null
+          }
+        ]
+      }
+    },
+    {
+      "id": "BLK-004",
+      "area": "blank",
+      "title": "division operator by zero is an error",
+      "evaluate": "SUM(Sales[Amount]) / 0",
+      "expect": {
+        "error": "DIV0"
+      }
+    },
+    {
+      "id": "BLK-005",
+      "area": "blank",
+      "title": "division operator by a zero aggregate is an error even with a blank dividend",
+      "evaluate": "SUM(Sales[Amount]) / SUM(Sales[Qty])",
+      "filters": [
+        {
+          "column": "Sales[SaleID]",
+          "values": [
+            8
+          ]
+        }
+      ],
+      "expect": {
+        "error": "DIV0"
+      }
+    },
+    {
+      "id": "BLK-006",
+      "area": "blank",
+      "title": "DIVIDE by zero is blank",
+      "tasks": [
+        "T-503"
+      ],
+      "evaluate": "DIVIDE(SUM(Sales[Amount]), 0)",
+      "expect": {
+        "rows": [
+          {
+            "keys": [],
+            "value": null
+          }
+        ]
+      }
+    },
+    {
+      "id": "BLK-007",
+      "area": "blank",
+      "title": "DIVIDE alternate result",
+      "tasks": [
+        "T-503"
+      ],
+      "evaluate": "DIVIDE(10, 0, -1)",
+      "expect": {
+        "rows": [
+          {
+            "keys": [],
+            "value": -1
+          }
+        ]
+      }
+    },
+    {
+      "id": "BLK-008",
+      "area": "blank",
+      "title": "DIVIDE of two measures",
+      "tasks": [
+        "T-503"
+      ],
+      "evaluate": "DIVIDE([Margin], [Total])",
+      "expect": {
+        "rows": [
+          {
+            "keys": [],
+            "value": 0.458716
+          }
+        ]
+      }
+    },
+    {
+      "id": "BLK-009",
+      "area": "blank",
+      "title": "ISBLANK on an empty aggregate",
+      "tasks": [
+        "T-413"
+      ],
+      "evaluate": "IF(ISBLANK(SUM(Sales[Amount])), 0, 1)",
+      "filters": [
+        {
+          "column": "Sales[ProductKey]",
+          "values": [
+            4
+          ]
+        }
+      ],
+      "expect": {
+        "rows": [
+          {
+            "keys": [],
+            "value": 0
+          }
+        ]
+      }
+    },
+    {
+      "id": "BLK-010",
+      "area": "blank",
+      "title": "COALESCE replaces blank",
+      "tasks": [
+        "T-413"
+      ],
+      "evaluate": "COALESCE(SUM(Sales[Amount]), -1)",
+      "filters": [
+        {
+          "column": "Sales[SaleID]",
+          "values": [
+            8
+          ]
+        }
+      ],
+      "expect": {
+        "rows": [
+          {
+            "keys": [],
+            "value": -1
+          }
+        ]
+      }
+    },
+    {
+      "id": "BLK-011",
+      "area": "blank",
+      "title": "AVERAGE ignores blanks",
+      "tasks": [
+        "T-518"
+      ],
+      "evaluate": "AVERAGE(Sales[Amount])",
+      "expect": {
+        "rows": [
+          {
+            "keys": [],
+            "value": 27.25
+          }
+        ]
+      }
+    },
+    {
+      "id": "BLK-012",
+      "area": "blank",
+      "title": "COUNTBLANK",
+      "tasks": [
+        "T-518"
+      ],
+      "evaluate": "COUNTBLANK(Sales[Amount])",
+      "expect": {
+        "rows": [
+          {
+            "keys": [],
+            "value": 1
+          }
+        ]
+      }
+    },
+    {
+      "id": "BLK-013",
+      "area": "blank",
+      "title": "blank compares equal to zero",
+      "tasks": [
+        "T-413",
+        "T-502"
+      ],
+      "evaluate": "BLANK() = 0",
+      "expect": {
+        "rows": [
+          {
+            "keys": [],
+            "value": true
+          }
+        ]
+      }
+    },
+    {
+      "id": "REL-001",
+      "area": "relationships",
+      "title": "group by a dimension; orphan rows land on the blank member",
+      "tasks": [
+        "T-304",
+        "T-303"
+      ],
+      "evaluate": "[Total]",
+      "groupBy": [
+        "Product[Category]"
+      ],
+      "expect": {
+        "rows": [
+          {
+            "keys": [
+              null
+            ],
+            "value": 7
+          },
+          {
+            "keys": [
+              "Books"
+            ],
+            "value": 56
+          },
+          {
+            "keys": [
+              "Hardware"
+            ],
+            "value": 155
+          }
+        ]
+      }
+    },
+    {
+      "id": "REL-002",
+      "area": "relationships",
+      "title": "dimension members without rows are omitted",
+      "tasks": [
+        "T-304"
+      ],
+      "evaluate": "[Total]",
+      "groupBy": [
+        "Store[Region]"
+      ],
+      "expect": {
+        "rows": [
+          {
+            "keys": [
+              "North"
+            ],
+            "value": 94
+          },
+          {
+            "keys": [
+              "South"
+            ],
+            "value": 124
+          }
+        ]
+      }
+    },
+    {
+      "id": "REL-003",
+      "area": "relationships",
+      "title": "dimension filter reaches the fact table",
+      "tasks": [
+        "T-304"
+      ],
+      "evaluate": "COUNTROWS(Sales)",
+      "filters": [
+        {
+          "column": "Product[Category]",
+          "values": [
+            "Books"
+          ]
+        }
+      ],
+      "expect": {
+        "rows": [
+          {
+            "keys": [],
+            "value": 2
+          }
+        ]
+      }
+    },
+    {
+      "id": "REL-004",
+      "area": "relationships",
+      "title": "group by year through the active date relationship",
+      "tasks": [
+        "T-304"
+      ],
+      "evaluate": "[Total]",
+      "groupBy": [
+        "Date[Year]"
+      ],
+      "expect": {
+        "rows": [
+          {
+            "keys": [
+              2023
+            ],
+            "value": 119
+          },
+          {
+            "keys": [
+              2024
+            ],
+            "value": 99
+          }
+        ]
+      }
+    },
+    {
+      "id": "REL-005",
+      "area": "relationships",
+      "title": "year and month grouping under a year filter",
+      "tasks": [
+        "T-304"
+      ],
+      "evaluate": "[Total]",
+      "groupBy": [
+        "Date[Year]",
+        "Date[Month]"
+      ],
+      "filters": [
+        {
+          "column": "Date[Year]",
+          "values": [
+            2024
+          ]
+        }
+      ],
+      "expect": {
+        "rows": [
+          {
+            "keys": [
+              2024,
+              1
+            ],
+            "value": 50
+          },
+          {
+            "keys": [
+              2024,
+              2
+            ],
+            "value": 10
+          },
+          {
+            "keys": [
+              2024,
+              3
+            ],
+            "value": 39
+          }
+        ]
+      }
+    },
+    {
+      "id": "REL-006",
+      "area": "relationships",
+      "title": "group by product name with blank member",
+      "tasks": [
+        "T-304",
+        "T-303"
+      ],
+      "evaluate": "[Total]",
+      "groupBy": [
+        "Product[Name]"
+      ],
+      "expect": {
+        "rows": [
+          {
+            "keys": [
+              null
+            ],
+            "value": 7
+          },
+          {
+            "keys": [
+              "Gadget"
+            ],
+            "value": 75
+          },
+          {
+            "keys": [
+              "Manual"
+            ],
+            "value": 56
+          },
+          {
+            "keys": [
+              "Widget"
+            ],
+            "value": 80
+          }
+        ]
+      }
+    },
+    {
+      "id": "REL-007",
+      "area": "relationships",
+      "title": "single direction: a store filter does not reach Product",
+      "tasks": [
+        "T-304"
+      ],
+      "evaluate": "COUNTROWS(Product)",
+      "groupBy": [
+        "Store[Region]"
+      ],
+      "expect": {
+        "rows": [
+          {
+            "keys": [
+              "East"
+            ],
+            "value": 4
+          },
+          {
+            "keys": [
+              "North"
+            ],
+            "value": 4
+          },
+          {
+            "keys": [
+              "South"
+            ],
+            "value": 4
+          }
+        ]
+      }
+    },
+    {
+      "id": "REL-008",
+      "area": "relationships",
+      "title": "filters on two dimensions intersect",
+      "tasks": [
+        "T-304"
+      ],
+      "evaluate": "[Total]",
+      "filters": [
+        {
+          "column": "Store[Region]",
+          "values": [
+            "North"
+          ]
+        },
+        {
+          "column": "Product[Category]",
+          "values": [
+            "Hardware"
+          ]
+        }
+      ],
+      "expect": {
+        "rows": [
+          {
+            "keys": [],
+            "value": 55
+          }
+        ]
+      }
+    },
+    {
+      "id": "REL-009",
+      "area": "relationships",
+      "title": "int measure grouped by a dimension attribute",
+      "tasks": [
+        "T-304"
+      ],
+      "evaluate": "[Qty]",
+      "groupBy": [
+        "Store[City]"
+      ],
+      "expect": {
+        "rows": [
+          {
+            "keys": [
+              "Alderton"
+            ],
+            "value": 9
+          },
+          {
+            "keys": [
+              "Birchfield"
+            ],
+            "value": 10
+          }
+        ]
+      }
+    },
+    {
+      "id": "REL-010",
+      "area": "relationships",
+      "title": "a fact filter does not reach a dimension in single direction",
+      "tasks": [
+        "T-304"
+      ],
+      "evaluate": "COUNTROWS(Store)",
+      "filters": [
+        {
+          "column": "Sales[ProductKey]",
+          "values": [
+            3
+          ]
+        }
+      ],
+      "expect": {
+        "rows": [
+          {
+            "keys": [],
+            "value": 3
+          }
+        ]
+      }
+    },
+    {
+      "id": "REL-011",
+      "area": "relationships",
+      "title": "group by columns from two dimensions",
+      "tasks": [
+        "T-304",
+        "T-206"
+      ],
+      "evaluate": "[Total]",
+      "groupBy": [
+        "Product[Category]",
+        "Store[Region]"
+      ],
+      "expect": {
+        "rows": [
+          {
+            "keys": [
+              null,
+              "North"
+            ],
+            "value": 7
+          },
+          {
+            "keys": [
+              "Books",
+              "North"
+            ],
+            "value": 32
+          },
+          {
+            "keys": [
+              "Books",
+              "South"
+            ],
+            "value": 24
+          },
+          {
+            "keys": [
+              "Hardware",
+              "North"
+            ],
+            "value": 55
+          },
+          {
+            "keys": [
+              "Hardware",
+              "South"
+            ],
+            "value": 100
+          }
+        ]
+      }
+    },
+    {
+      "id": "REL-012",
+      "area": "relationships",
+      "title": "VALUES includes the blank member when orphans exist",
+      "tasks": [
+        "T-513",
+        "T-303"
+      ],
+      "evaluate": "COUNTROWS(VALUES(Product[Name]))",
+      "expect": {
+        "rows": [
+          {
+            "keys": [],
+            "value": 5
+          }
+        ]
+      }
+    },
+    {
+      "id": "BID-001",
+      "area": "bidirectional",
+      "title": "CROSSFILTER BOTH lets stores filter products",
+      "tasks": [
+        "T-305",
+        "T-516"
+      ],
+      "evaluate": "CALC(COUNTROWS(Product), CROSSFILTER(Sales[ProductKey], Product[ProductKey], BOTH))",
+      "groupBy": [
+        "Store[Region]"
+      ],
+      "expect": {
+        "rows": [
+          {
+            "keys": [
+              "North"
+            ],
+            "value": 3
+          },
+          {
+            "keys": [
+              "South"
+            ],
+            "value": 3
+          }
+        ]
+      }
+    },
+    {
+      "id": "BID-002",
+      "area": "bidirectional",
+      "title": "CROSSFILTER BOTH under a filter",
+      "tasks": [
+        "T-305",
+        "T-516"
+      ],
+      "evaluate": "CALC(COUNTROWS(Product), CROSSFILTER(Sales[ProductKey], Product[ProductKey], BOTH))",
+      "filters": [
+        {
+          "column": "Store[Region]",
+          "values": [
+            "North"
+          ]
+        }
+      ],
+      "expect": {
+        "rows": [
+          {
+            "keys": [],
+            "value": 3
+          }
+        ]
+      }
+    },
+    {
+      "id": "BID-003",
+      "area": "bidirectional",
+      "title": "DISTINCTCOUNT on the fact key counts the orphan key",
+      "tasks": [
+        "T-518",
+        "T-304"
+      ],
+      "evaluate": "DISTINCTCOUNT(Sales[ProductKey])",
+      "filters": [
+        {
+          "column": "Store[Region]",
+          "values": [
+            "North"
+          ]
+        }
+      ],
+      "expect": {
+        "rows": [
+          {
+            "keys": [],
+            "value": 4
+          }
+        ]
+      }
+    },
+    {
+      "id": "BID-004",
+      "area": "bidirectional",
+      "title": "filter travels Product -> Sales -> Store",
+      "tasks": [
+        "T-305",
+        "T-516"
+      ],
+      "evaluate": "CALC(COUNTROWS(Store), CROSSFILTER(Sales[StoreKey], Store[StoreKey], BOTH))",
+      "filters": [
+        {
+          "column": "Product[Category]",
+          "values": [
+            "Books"
+          ]
+        }
+      ],
+      "expect": {
+        "rows": [
+          {
+            "keys": [],
+            "value": 2
+          }
+        ]
+      }
+    },
+    {
+      "id": "INA-001",
+      "area": "inactive",
+      "title": "USEREL switches to ship date",
+      "tasks": [
+        "T-306",
+        "T-515"
+      ],
+      "evaluate": "CALC([Total], USEREL(Sales[ShipDate], Date[Date]))",
+      "groupBy": [
+        "Date[Year]"
+      ],
+      "expect": {
+        "rows": [
+          {
+            "keys": [
+              2023
+            ],
+            "value": 95
+          },
+          {
+            "keys": [
+              2024
+            ],
+            "value": 123
+          }
+        ]
+      }
+    },
+    {
+      "id": "INA-002",
+      "area": "inactive",
+      "title": "USEREL by month",
+      "tasks": [
+        "T-306",
+        "T-515"
+      ],
+      "evaluate": "CALC([Total], USEREL(Sales[ShipDate], Date[Date]))",
+      "groupBy": [
+        "Date[Year]",
+        "Date[Month]"
+      ],
+      "filters": [
+        {
+          "column": "Date[Year]",
+          "values": [
+            2023
+          ]
+        }
+      ],
+      "expect": {
+        "rows": [
+          {
+            "keys": [
+              2023,
+              1
+            ],
+            "value": 20
+          },
+          {
+            "keys": [
+              2023,
+              2
+            ],
+            "value": 25
+          },
+          {
+            "keys": [
+              2023,
+              4
+            ],
+            "value": 50
+          }
+        ]
+      }
+    },
+    {
+      "id": "INA-003",
+      "area": "inactive",
+      "title": "active order date by month for comparison",
+      "tasks": [
+        "T-304"
+      ],
+      "evaluate": "[Total]",
+      "groupBy": [
+        "Date[Year]",
+        "Date[Month]"
+      ],
+      "filters": [
+        {
+          "column": "Date[Year]",
+          "values": [
+            2023
+          ]
+        }
+      ],
+      "expect": {
+        "rows": [
+          {
+            "keys": [
+              2023,
+              1
+            ],
+            "value": 20
+          },
+          {
+            "keys": [
+              2023,
+              2
+            ],
+            "value": 25
+          },
+          {
+            "keys": [
+              2023,
+              3
+            ],
+            "value": 50
+          },
+          {
+            "keys": [
+              2023,
+              12
+            ],
+            "value": 24
+          }
+        ]
+      }
+    },
+    {
+      "id": "FLT-001",
+      "area": "filters",
+      "title": "share of total with ALL on a dimension",
+      "tasks": [
+        "T-505",
+        "T-507",
+        "T-503"
+      ],
+      "evaluate": "DIVIDE([Total], CALC([Total], ALL(Store)))",
+      "groupBy": [
+        "Store[Region]"
+      ],
+      "expect": {
+        "rows": [
+          {
+            "keys": [
+              "North"
+            ],
+            "value": 0.431193
+          },
+          {
+            "keys": [
+              "South"
+            ],
+            "value": 0.568807
+          }
+        ]
+      }
+    },
+    {
+      "id": "FLT-002",
+      "area": "filters",
+      "title": "REMOVEFILTERS on a column",
+      "tasks": [
+        "T-505",
+        "T-507"
+      ],
+      "evaluate": "CALC([Total], REMOVEFILTERS(Product[Category]))",
+      "filters": [
+        {
+          "column": "Product[Category]",
+          "values": [
+            "Books"
+          ]
+        }
+      ],
+      "expect": {
+        "rows": [
+          {
+            "keys": [],
+            "value": 218
+          }
+        ]
+      }
+    },
+    {
+      "id": "FLT-003",
+      "area": "filters",
+      "title": "ALLEXCEPT keeps the year",
+      "tasks": [
+        "T-505",
+        "T-508"
+      ],
+      "evaluate": "CALC([Total], ALLEXCEPT(Date, Date[Year]))",
+      "filters": [
+        {
+          "column": "Date[Year]",
+          "values": [
+            2024
+          ]
+        },
+        {
+          "column": "Date[Month]",
+          "values": [
+            3
+          ]
+        }
+      ],
+      "expect": {
+        "rows": [
+          {
+            "keys": [],
+            "value": 99
+          }
+        ]
+      }
+    },
+    {
+      "id": "FLT-004",
+      "area": "filters",
+      "title": "boolean filter replaces an outer filter on the same column",
+      "tasks": [
+        "T-505"
+      ],
+      "evaluate": "CALC([Total], Store[Region] = \"South\")",
+      "filters": [
+        {
+          "column": "Store[Region]",
+          "values": [
+            "North"
+          ]
+        }
+      ],
+      "expect": {
+        "rows": [
+          {
+            "keys": [],
+            "value": 124
+          }
+        ]
+      }
+    },
+    {
+      "id": "FLT-005",
+      "area": "filters",
+      "title": "KEEPFILTERS intersects instead",
+      "tasks": [
+        "T-506"
+      ],
+      "evaluate": "CALC([Total], KEEPFILTERS(Store[Region] = \"South\"))",
+      "filters": [
+        {
+          "column": "Store[Region]",
+          "values": [
+            "North"
+          ]
+        }
+      ],
+      "expect": {
+        "rows": [
+          {
+            "keys": [],
+            "value": null
+          }
+        ]
+      }
+    },
+    {
+      "id": "FLT-006",
+      "area": "filters",
+      "title": "override applies on every group row",
+      "tasks": [
+        "T-505"
+      ],
+      "evaluate": "CALC([Total], Store[Region] = \"South\")",
+      "groupBy": [
+        "Store[Region]"
+      ],
+      "expect": {
+        "rows": [
+          {
+            "keys": [
+              "East"
+            ],
+            "value": 124
+          },
+          {
+            "keys": [
+              "North"
+            ],
+            "value": 124
+          },
+          {
+            "keys": [
+              "South"
+            ],
+            "value": 124
+          }
+        ]
+      }
+    },
+    {
+      "id": "FLT-007",
+      "area": "filters",
+      "title": "table filter argument",
+      "tasks": [
+        "T-505",
+        "T-512"
+      ],
+      "evaluate": "CALC([Total], FILTER(Sales, Sales[Qty] >= 2))",
+      "expect": {
+        "rows": [
+          {
+            "keys": [],
+            "value": 176
+          }
+        ]
+      }
+    },
+    {
+      "id": "FLT-008",
+      "area": "filters",
+      "title": "two boolean filters on different tables",
+      "tasks": [
+        "T-505"
+      ],
+      "evaluate": "CALC([Total], Product[Category] = \"Hardware\", Store[Region] = \"South\")",
+      "expect": {
+        "rows": [
+          {
+            "keys": [],
+            "value": 100
+          }
+        ]
+      }
+    },
+    {
+      "id": "FLT-009",
+      "area": "filters",
+      "title": "CALC filter combined with group-by on another table",
+      "tasks": [
+        "T-505"
+      ],
+      "evaluate": "CALC([Total], Date[Year] = 2023)",
+      "groupBy": [
+        "Store[Region]"
+      ],
+      "expect": {
+        "rows": [
+          {
+            "keys": [
+              "North"
+            ],
+            "value": 45
+          },
+          {
+            "keys": [
+              "South"
+            ],
+            "value": 74
+          }
+        ]
+      }
+    },
+    {
+      "id": "FLT-010",
+      "area": "filters",
+      "title": "ALL on the fact table removes filters from its dimensions too",
+      "tasks": [
+        "T-507"
+      ],
+      "evaluate": "CALC([Total], ALL(Sales))",
+      "filters": [
+        {
+          "column": "Store[Region]",
+          "values": [
+            "North"
+          ]
+        }
+      ],
+      "expect": {
+        "rows": [
+          {
+            "keys": [],
+            "value": 218
+          }
+        ]
+      }
+    },
+    {
+      "id": "FLT-011",
+      "area": "filters",
+      "title": "ALL on a group-by column",
+      "tasks": [
+        "T-507"
+      ],
+      "evaluate": "CALC([Total], ALL(Store[City]))",
+      "groupBy": [
+        "Store[City]"
+      ],
+      "expect": {
+        "rows": [
+          {
+            "keys": [
+              "Alderton"
+            ],
+            "value": 218
+          },
+          {
+            "keys": [
+              "Birchfield"
+            ],
+            "value": 218
+          },
+          {
+            "keys": [
+              "Cedarholm"
+            ],
+            "value": 218
+          }
+        ]
+      }
+    },
+    {
+      "id": "FLT-012",
+      "area": "filters",
+      "title": "ISFILTERED",
+      "tasks": [
+        "T-519"
+      ],
+      "evaluate": "ISFILTERED(Store[Region])",
+      "filters": [
+        {
+          "column": "Store[Region]",
+          "values": [
+            "North"
+          ]
+        }
+      ],
+      "expect": {
+        "rows": [
+          {
+            "keys": [],
+            "value": true
+          }
+        ]
+      }
+    },
+    {
+      "id": "FLT-013",
+      "area": "filters",
+      "title": "SELECTEDVALUE falls back when several values are visible",
+      "tasks": [
+        "T-519"
+      ],
+      "evaluate": "SELECTEDVALUE(Store[City], \"Multiple\")",
+      "expect": {
+        "rows": [
+          {
+            "keys": [],
+            "value": "Multiple"
+          }
+        ]
+      }
+    },
+    {
+      "id": "FLT-014",
+      "area": "filters",
+      "title": "SELECTEDVALUE per group",
+      "tasks": [
+        "T-519"
+      ],
+      "evaluate": "SELECTEDVALUE(Store[City], \"Multiple\")",
+      "groupBy": [
+        "Store[Region]"
+      ],
+      "expect": {
+        "rows": [
+          {
+            "keys": [
+              "East"
+            ],
+            "value": "Cedarholm"
+          },
+          {
+            "keys": [
+              "North"
+            ],
+            "value": "Alderton"
+          },
+          {
+            "keys": [
+              "South"
+            ],
+            "value": "Birchfield"
+          }
+        ]
+      }
+    },
+    {
+      "id": "FLT-015",
+      "area": "filters",
+      "title": "HASONEVALUE is false when a month spans two years",
+      "tasks": [
+        "T-519"
+      ],
+      "evaluate": "HASONEVALUE(Date[Year])",
+      "filters": [
+        {
+          "column": "Date[Month]",
+          "values": [
+            3
+          ]
+        }
+      ],
+      "expect": {
+        "rows": [
+          {
+            "keys": [],
+            "value": false
+          }
+        ]
+      }
+    },
+    {
+      "id": "FLT-016",
+      "area": "filters",
+      "title": "ALL on one column keeps filters on sibling columns",
+      "tasks": [
+        "T-507"
+      ],
+      "evaluate": "CALC([Total], ALL(Store[City]))",
+      "filters": [
+        {
+          "column": "Store[Region]",
+          "values": [
+            "North"
+          ]
+        }
+      ],
+      "expect": {
+        "rows": [
+          {
+            "keys": [],
+            "value": 94
+          }
+        ]
+      }
+    },
+    {
+      "id": "CTX-001",
+      "area": "context",
+      "title": "measure reference inside an iterator transitions context",
+      "tasks": [
+        "T-511",
+        "T-504",
+        "T-509"
+      ],
+      "evaluate": "MAXX(Store, [Total])",
+      "expect": {
+        "rows": [
+          {
+            "keys": [],
+            "value": 124
+          }
+        ]
+      }
+    },
+    {
+      "id": "CTX-002",
+      "area": "context",
+      "title": "plain aggregation inside an iterator does not transition",
+      "tasks": [
+        "T-511"
+      ],
+      "evaluate": "MAXX(Store, SUM(Sales[Amount]))",
+      "expect": {
+        "rows": [
+          {
+            "keys": [],
+            "value": 218
+          }
+        ]
+      }
+    },
+    {
+      "id": "CTX-003",
+      "area": "context",
+      "title": "explicit CALC transitions",
+      "tasks": [
+        "T-511",
+        "T-509"
+      ],
+      "evaluate": "MAXX(Store, CALC(SUM(Sales[Amount])))",
+      "expect": {
+        "rows": [
+          {
+            "keys": [],
+            "value": 124
+          }
+        ]
+      }
+    },
+    {
+      "id": "CTX-004",
+      "area": "context",
+      "title": "AVERAGEX skips blank products",
+      "tasks": [
+        "T-511",
+        "T-504"
+      ],
+      "evaluate": "AVERAGEX(Product, [Total])",
+      "expect": {
+        "rows": [
+          {
+            "keys": [],
+            "value": 70.333333
+          }
+        ]
+      }
+    },
+    {
+      "id": "CTX-005",
+      "area": "context",
+      "title": "FILTER with a measure condition",
+      "tasks": [
+        "T-512",
+        "T-504"
+      ],
+      "evaluate": "COUNTROWS(FILTER(Product, [Total] > 60))",
+      "expect": {
+        "rows": [
+          {
+            "keys": [],
+            "value": 2
+          }
+        ]
+      }
+    },
+    {
+      "id": "CTX-006",
+      "area": "context",
+      "title": "SUMX over a dimension misses orphan rows",
+      "tasks": [
+        "T-511",
+        "T-504"
+      ],
+      "evaluate": "SUMX(Product, [Total])",
+      "expect": {
+        "rows": [
+          {
+            "keys": [],
+            "value": 211
+          }
+        ]
+      }
+    },
+    {
+      "id": "CTX-007",
+      "area": "context",
+      "title": "calculated column with context transition",
+      "tasks": [
+        "T-311",
+        "T-509",
+        "T-510"
+      ],
+      "define": {
+        "columns": [
+          {
+            "table": "Product",
+            "name": "ProductSales",
+            "expression": "CALC(SUM(Sales[Amount]))"
+          }
+        ]
+      },
+      "evaluate": "SUM(Product[ProductSales])",
+      "expect": {
+        "rows": [
+          {
+            "keys": [],
+            "value": 211
+          }
+        ]
+      }
+    },
+    {
+      "id": "CTX-008",
+      "area": "context",
+      "title": "calculated column without transition sees every row",
+      "tasks": [
+        "T-311",
+        "T-510"
+      ],
+      "define": {
+        "columns": [
+          {
+            "table": "Product",
+            "name": "AllSales",
+            "expression": "SUM(Sales[Amount])"
+          }
+        ]
+      },
+      "evaluate": "SUM(Product[AllSales])",
+      "expect": {
+        "rows": [
+          {
+            "keys": [],
+            "value": 872
+          }
+        ]
+      }
+    },
+    {
+      "id": "CTX-009",
+      "area": "context",
+      "title": "MINX ignores the blank store",
+      "tasks": [
+        "T-511",
+        "T-504"
+      ],
+      "evaluate": "MINX(Store, [Qty])",
+      "expect": {
+        "rows": [
+          {
+            "keys": [],
+            "value": 9
+          }
+        ]
+      }
+    },
+    {
+      "id": "CTX-010",
+      "area": "context",
+      "title": "iterate over VALUES of a column",
+      "tasks": [
+        "T-511",
+        "T-513"
+      ],
+      "evaluate": "SUMX(VALUES(Store[Region]), [Total])",
+      "expect": {
+        "rows": [
+          {
+            "keys": [],
+            "value": 218
+          }
+        ]
+      }
+    },
+    {
+      "id": "RLT-001",
+      "area": "related",
+      "title": "RELATED in a fact iterator; orphan row yields blank",
+      "tasks": [
+        "T-514",
+        "T-511"
+      ],
+      "evaluate": "SUMX(Sales, Sales[Qty] * RELATED(Product[ListPrice]))",
+      "expect": {
+        "rows": [
+          {
+            "keys": [],
+            "value": 211
+          }
+        ]
+      }
+    },
+    {
+      "id": "RLT-002",
+      "area": "related",
+      "title": "RELATEDTABLE row counts, max",
+      "tasks": [
+        "T-514",
+        "T-511"
+      ],
+      "evaluate": "MAXX(Store, COUNTROWS(RELATEDTABLE(Sales)))",
+      "expect": {
+        "rows": [
+          {
+            "keys": [],
+            "value": 5
+          }
+        ]
+      }
+    },
+    {
+      "id": "RLT-003",
+      "area": "related",
+      "title": "RELATEDTABLE row counts, min ignores empty",
+      "tasks": [
+        "T-514",
+        "T-511"
+      ],
+      "evaluate": "MINX(Store, COUNTROWS(RELATEDTABLE(Sales)))",
+      "expect": {
+        "rows": [
+          {
+            "keys": [],
+            "value": 4
+          }
+        ]
+      }
+    },
+    {
+      "id": "RLT-004",
+      "area": "related",
+      "title": "FILTER on a related attribute",
+      "tasks": [
+        "T-514",
+        "T-512"
+      ],
+      "evaluate": "SUMX(FILTER(Sales, RELATED(Store[Region]) = \"South\"), Sales[Qty])",
+      "expect": {
+        "rows": [
+          {
+            "keys": [],
+            "value": 10
+          }
+        ]
+      }
+    },
+    {
+      "id": "RLT-005",
+      "area": "related",
+      "title": "calculated column using RELATED",
+      "tasks": [
+        "T-311",
+        "T-514"
+      ],
+      "define": {
+        "columns": [
+          {
+            "table": "Sales",
+            "name": "Price",
+            "expression": "RELATED(Product[ListPrice])"
+          }
+        ]
+      },
+      "evaluate": "SUM(Sales[Price])",
+      "expect": {
+        "rows": [
+          {
+            "keys": [],
+            "value": 121
+          }
+        ]
+      }
+    },
+    {
+      "id": "VAR-001",
+      "area": "variables",
+      "title": "variables hold measure results",
+      "tasks": [
+        "T-517",
+        "T-503"
+      ],
+      "evaluate": "LET t = [Total], c = [Cost] IN DIVIDE(t - c, t)",
+      "filters": [
+        {
+          "column": "Store[Region]",
+          "values": [
+            "North"
+          ]
+        }
+      ],
+      "expect": {
+        "rows": [
+          {
+            "keys": [],
+            "value": 0.489362
+          }
+        ]
+      }
+    },
+    {
+      "id": "VAR-002",
+      "area": "variables",
+      "title": "a variable is evaluated once, where it is defined",
+      "tasks": [
+        "T-517",
+        "T-505"
+      ],
+      "evaluate": "LET v = [Total] IN CALC(v, ALL(Store))",
+      "filters": [
+        {
+          "column": "Store[Region]",
+          "values": [
+            "North"
+          ]
+        }
+      ],
+      "expect": {
+        "rows": [
+          {
+            "keys": [],
+            "value": 94
+          }
+        ]
+      }
+    },
+    {
+      "id": "VAR-003",
+      "area": "variables",
+      "title": "later bindings see earlier ones",
+      "tasks": [
+        "T-517"
+      ],
+      "evaluate": "LET a = 2, b = a * 3 IN b + 1",
+      "expect": {
+        "rows": [
+          {
+            "keys": [],
+            "value": 7
+          }
+        ]
+      }
+    },
+    {
+      "id": "VAR-004",
+      "area": "variables",
+      "title": "inner LET shadows outer",
+      "tasks": [
+        "T-517"
+      ],
+      "evaluate": "LET x = 1 IN LET x = 2 IN x",
+      "expect": {
+        "rows": [
+          {
+            "keys": [],
+            "value": 2
+          }
+        ]
+      }
+    },
+    {
+      "id": "ITR-001",
+      "area": "iterators",
+      "title": "SUMX over FILTER",
+      "tasks": [
+        "T-511",
+        "T-512"
+      ],
+      "evaluate": "SUMX(FILTER(Sales, Sales[Qty] >= 2), Sales[Amount])",
+      "expect": {
+        "rows": [
+          {
+            "keys": [],
+            "value": 176
+          }
+        ]
+      }
+    },
+    {
+      "id": "ITR-002",
+      "area": "iterators",
+      "title": "MINX of a row expression; blank minus blank is skipped",
+      "tasks": [
+        "T-511"
+      ],
+      "evaluate": "MINX(Sales, Sales[Amount] - Sales[Cost])",
+      "expect": {
+        "rows": [
+          {
+            "keys": [],
+            "value": 4
+          }
+        ]
+      }
+    },
+    {
+      "id": "ITR-003",
+      "area": "iterators",
+      "title": "COUNTX counts non-blank results",
+      "tasks": [
+        "T-511"
+      ],
+      "evaluate": "COUNTX(Sales, Sales[Amount])",
+      "expect": {
+        "rows": [
+          {
+            "keys": [],
+            "value": 8
+          }
+        ]
+      }
+    },
+    {
+      "id": "ITR-004",
+      "area": "iterators",
+      "title": "AVERAGEX over ints",
+      "tasks": [
+        "T-511"
+      ],
+      "evaluate": "AVERAGEX(Sales, Sales[Qty])",
+      "expect": {
+        "rows": [
+          {
+            "keys": [],
+            "value": 2.111111
+          }
+        ]
+      }
+    },
+    {
+      "id": "ITR-005",
+      "area": "iterators",
+      "title": "SUMX of a constant counts rows",
+      "tasks": [
+        "T-511"
+      ],
+      "evaluate": "SUMX(Store, 1)",
+      "expect": {
+        "rows": [
+          {
+            "keys": [],
+            "value": 3
+          }
+        ]
+      }
+    },
+    {
+      "id": "ITR-006",
+      "area": "iterators",
+      "title": "an error in one row fails the whole iterator",
+      "tasks": [
+        "T-511",
+        "T-522"
+      ],
+      "evaluate": "MAXX(Sales, Sales[Amount] / Sales[Qty])",
+      "expect": {
+        "error": "DIV0"
+      }
+    },
+    {
+      "id": "TBL-001",
+      "area": "tables",
+      "title": "VALUES of a fact column",
+      "tasks": [
+        "T-513"
+      ],
+      "evaluate": "COUNTROWS(VALUES(Sales[StoreKey]))",
+      "expect": {
+        "rows": [
+          {
+            "keys": [],
+            "value": 2
+          }
+        ]
+      }
+    },
+    {
+      "id": "TBL-002",
+      "area": "tables",
+      "title": "DISTINCTCOUNT on a dimension column",
+      "tasks": [
+        "T-518"
+      ],
+      "evaluate": "DISTINCTCOUNT(Product[Category])",
+      "expect": {
+        "rows": [
+          {
+            "keys": [],
+            "value": 3
+          }
+        ]
+      }
+    },
+    {
+      "id": "TBL-003",
+      "area": "tables",
+      "title": "blank member survives filters on other tables",
+      "tasks": [
+        "T-513",
+        "T-303"
+      ],
+      "evaluate": "COUNTROWS(VALUES(Product[Category]))",
+      "filters": [
+        {
+          "column": "Store[Region]",
+          "values": [
+            "North"
+          ]
+        }
+      ],
+      "expect": {
+        "rows": [
+          {
+            "keys": [],
+            "value": 4
+          }
+        ]
+      }
+    },
+    {
+      "id": "TBL-004",
+      "area": "tables",
+      "title": "a filter on the dimension removes the blank member",
+      "tasks": [
+        "T-513",
+        "T-303"
+      ],
+      "evaluate": "COUNTROWS(VALUES(Product[Name]))",
+      "filters": [
+        {
+          "column": "Product[Category]",
+          "values": [
+            "Books"
+          ]
+        }
+      ],
+      "expect": {
+        "rows": [
+          {
+            "keys": [],
+            "value": 1
+          }
+        ]
+      }
+    },
+    {
+      "id": "TBL-005",
+      "area": "tables",
+      "title": "FILTER over ALL ignores the outer filter",
+      "tasks": [
+        "T-512",
+        "T-507"
+      ],
+      "evaluate": "COUNTROWS(FILTER(ALL(Product), Product[ListPrice] > 9))",
+      "filters": [
+        {
+          "column": "Product[Category]",
+          "values": [
+            "Books"
+          ]
+        }
+      ],
+      "expect": {
+        "rows": [
+          {
+            "keys": [],
+            "value": 2
+          }
+        ]
+      }
+    },
+    {
+      "id": "TBL-006",
+      "area": "tables",
+      "title": "table constructor",
+      "tasks": [
+        "T-520"
+      ],
+      "evaluate": "COUNTROWS({1, 2, 3})",
+      "expect": {
+        "rows": [
+          {
+            "keys": [],
+            "value": 3
+          }
+        ]
+      }
+    },
+    {
+      "id": "TIM-001",
+      "area": "time",
+      "title": "year to date by month",
+      "tasks": [
+        "T-602"
+      ],
+      "evaluate": "CALC([Total], YEARTODATE(Date[Date]))",
+      "groupBy": [
+        "Date[Year]",
+        "Date[Month]"
+      ],
+      "filters": [
+        {
+          "column": "Date[Year]",
+          "values": [
+            2024
+          ]
+        },
+        {
+          "column": "Date[Month]",
+          "values": [
+            1,
+            2,
+            3,
+            4
+          ]
+        }
+      ],
+      "expect": {
+        "rows": [
+          {
+            "keys": [
+              2024,
+              1
+            ],
+            "value": 50
+          },
+          {
+            "keys": [
+              2024,
+              2
+            ],
+            "value": 60
+          },
+          {
+            "keys": [
+              2024,
+              3
+            ],
+            "value": 99
+          },
+          {
+            "keys": [
+              2024,
+              4
+            ],
+            "value": 99
+          }
+        ]
+      }
+    },
+    {
+      "id": "TIM-002",
+      "area": "time",
+      "title": "year to date at year end",
+      "tasks": [
+        "T-602"
+      ],
+      "evaluate": "CALC([Total], YEARTODATE(Date[Date]))",
+      "filters": [
+        {
+          "column": "Date[Year]",
+          "values": [
+            2023
+          ]
+        },
+        {
+          "column": "Date[Month]",
+          "values": [
+            12
+          ]
+        }
+      ],
+      "expect": {
+        "rows": [
+          {
+            "keys": [],
+            "value": 119
+          }
+        ]
+      }
+    },
+    {
+      "id": "TIM-003",
+      "area": "time",
+      "title": "year to date without filters uses the last date of the date table",
+      "tasks": [
+        "T-602",
+        "T-601"
+      ],
+      "evaluate": "CALC([Total], YEARTODATE(Date[Date]))",
+      "expect": {
+        "rows": [
+          {
+            "keys": [],
+            "value": 99
+          }
+        ]
+      }
+    },
+    {
+      "id": "TIM-004",
+      "area": "time",
+      "title": "previous month by month",
+      "tasks": [
+        "T-603"
+      ],
+      "evaluate": "CALC([Total], SHIFTDATES(Date[Date], -1, MONTH))",
+      "groupBy": [
+        "Date[Year]",
+        "Date[Month]"
+      ],
+      "filters": [
+        {
+          "column": "Date[Year]",
+          "values": [
+            2024
+          ]
+        },
+        {
+          "column": "Date[Month]",
+          "values": [
+            1,
+            2,
+            3,
+            4
+          ]
+        }
+      ],
+      "expect": {
+        "rows": [
+          {
+            "keys": [
+              2024,
+              1
+            ],
+            "value": 24
+          },
+          {
+            "keys": [
+              2024,
+              2
+            ],
+            "value": 50
+          },
+          {
+            "keys": [
+              2024,
+              3
+            ],
+            "value": 10
+          },
+          {
+            "keys": [
+              2024,
+              4
+            ],
+            "value": 39
+          }
+        ]
+      }
+    },
+    {
+      "id": "TIM-005",
+      "area": "time",
+      "title": "previous year",
+      "tasks": [
+        "T-603"
+      ],
+      "evaluate": "CALC([Total], SHIFTDATES(Date[Date], -1, YEAR))",
+      "filters": [
+        {
+          "column": "Date[Year]",
+          "values": [
+            2024
+          ]
+        }
+      ],
+      "expect": {
+        "rows": [
+          {
+            "keys": [],
+            "value": 119
+          }
+        ]
+      }
+    },
+    {
+      "id": "TIM-006",
+      "area": "time",
+      "title": "month over month growth",
+      "tasks": [
+        "T-603",
+        "T-517"
+      ],
+      "evaluate": "LET cur = [Total], prev = CALC([Total], SHIFTDATES(Date[Date], -1, MONTH)) IN DIVIDE(cur - prev, prev)",
+      "filters": [
+        {
+          "column": "Date[Year]",
+          "values": [
+            2024
+          ]
+        },
+        {
+          "column": "Date[Month]",
+          "values": [
+            3
+          ]
+        }
+      ],
+      "expect": {
+        "rows": [
+          {
+            "keys": [],
+            "value": 2.9
+          }
+        ]
+      }
+    },
+    {
+      "id": "TIM-007",
+      "area": "time",
+      "title": "rolling three months ending March 2024",
+      "tasks": [
+        "T-604"
+      ],
+      "evaluate": "CALC([Total], DATESBACK(Date[Date], 3, MONTH))",
+      "filters": [
+        {
+          "column": "Date[Year]",
+          "values": [
+            2024
+          ]
+        },
+        {
+          "column": "Date[Month]",
+          "values": [
+            3
+          ]
+        }
+      ],
+      "expect": {
+        "rows": [
+          {
+            "keys": [],
+            "value": 99
+          }
+        ]
+      }
+    },
+    {
+      "id": "TIM-008",
+      "area": "time",
+      "title": "rolling three months crosses a year boundary",
+      "tasks": [
+        "T-604"
+      ],
+      "evaluate": "CALC([Total], DATESBACK(Date[Date], 3, MONTH))",
+      "filters": [
+        {
+          "column": "Date[Year]",
+          "values": [
+            2024
+          ]
+        },
+        {
+          "column": "Date[Month]",
+          "values": [
+            2
+          ]
+        }
+      ],
+      "expect": {
+        "rows": [
+          {
+            "keys": [],
+            "value": 84
+          }
+        ]
+      }
+    },
+    {
+      "id": "TIM-009",
+      "area": "time",
+      "title": "shifting outside the date table yields blank, row omitted",
+      "tasks": [
+        "T-603"
+      ],
+      "evaluate": "CALC([Total], SHIFTDATES(Date[Date], -1, YEAR))",
+      "groupBy": [
+        "Date[Year]"
+      ],
+      "expect": {
+        "rows": [
+          {
+            "keys": [
+              2024
+            ],
+            "value": 119
+          }
+        ]
+      }
+    },
+    {
+      "id": "TIM-010",
+      "area": "time",
+      "title": "quarter to date",
+      "tasks": [
+        "T-602"
+      ],
+      "evaluate": "CALC([Total], QUARTERTODATE(Date[Date]))",
+      "filters": [
+        {
+          "column": "Date[Year]",
+          "values": [
+            2024
+          ]
+        },
+        {
+          "column": "Date[Month]",
+          "values": [
+            2
+          ]
+        }
+      ],
+      "expect": {
+        "rows": [
+          {
+            "keys": [],
+            "value": 60
+          }
+        ]
+      }
+    },
+    {
+      "id": "TIM-011",
+      "area": "time",
+      "title": "month to date on a single day",
+      "tasks": [
+        "T-602"
+      ],
+      "evaluate": "CALC([Total], MONTHTODATE(Date[Date]))",
+      "filters": [
+        {
+          "column": "Date[Date]",
+          "values": [
+            "2024-03-16"
+          ]
+        }
+      ],
+      "expect": {
+        "rows": [
+          {
+            "keys": [],
+            "value": 32
+          }
+        ]
+      }
+    },
+    {
+      "id": "TIM-012",
+      "area": "time",
+      "title": "year to date over the inactive ship date",
+      "tasks": [
+        "T-602",
+        "T-515"
+      ],
+      "evaluate": "CALC([Total], YEARTODATE(Date[Date]), USEREL(Sales[ShipDate], Date[Date]))",
+      "filters": [
+        {
+          "column": "Date[Year]",
+          "values": [
+            2024
+          ]
+        },
+        {
+          "column": "Date[Month]",
+          "values": [
+            1
+          ]
+        }
+      ],
+      "expect": {
+        "rows": [
+          {
+            "keys": [],
+            "value": 74
+          }
+        ]
+      }
+    },
+    {
+      "id": "TIM-013",
+      "area": "time",
+      "title": "year to date keeps filters on other tables",
+      "tasks": [
+        "T-602"
+      ],
+      "evaluate": "CALC([Total], YEARTODATE(Date[Date]))",
+      "filters": [
+        {
+          "column": "Store[Region]",
+          "values": [
+            "North"
+          ]
+        },
+        {
+          "column": "Date[Year]",
+          "values": [
+            2024
+          ]
+        },
+        {
+          "column": "Date[Month]",
+          "values": [
+            3
+          ]
+        }
+      ],
+      "expect": {
+        "rows": [
+          {
+            "keys": [],
+            "value": 49
+          }
+        ]
+      }
+    },
+    {
+      "id": "TIM-014",
+      "area": "time",
+      "title": "DATESBETWEEN",
+      "tasks": [
+        "T-608",
+        "T-414"
+      ],
+      "evaluate": "CALC([Total], DATESBETWEEN(Date[Date], DATE(2023, 3, 1), DATE(2024, 1, 31)))",
+      "expect": {
+        "rows": [
+          {
+            "keys": [],
+            "value": 124
+          }
+        ]
+      }
+    },
+    {
+      "id": "TIM-015",
+      "area": "time",
+      "title": "last date in a filtered date table",
+      "evaluate": "MAX(Date[Date])",
+      "filters": [
+        {
+          "column": "Date[Year]",
+          "values": [
+            2023
+          ]
+        }
+      ],
+      "expect": {
+        "rows": [
+          {
+            "keys": [],
+            "value": "2023-12-31"
+          }
+        ]
+      }
+    },
+    {
+      "id": "TIM-016",
+      "area": "time",
+      "title": "time intelligence needs the marked date table",
+      "tasks": [
+        "T-609"
+      ],
+      "evaluate": "CALC([Total], YEARTODATE(Sales[OrderDate]))",
+      "expect": {
+        "error": "NOT_DATE_TABLE"
+      }
+    },
+    {
+      "id": "TIM-017",
+      "area": "time",
+      "title": "quarter to date at the end of Q4",
+      "tasks": [
+        "T-602"
+      ],
+      "evaluate": "CALC([Total], QUARTERTODATE(Date[Date]))",
+      "filters": [
+        {
+          "column": "Date[Year]",
+          "values": [
+            2023
+          ]
+        },
+        {
+          "column": "Date[Month]",
+          "values": [
+            12
+          ]
+        }
+      ],
+      "expect": {
+        "rows": [
+          {
+            "keys": [],
+            "value": 24
+          }
+        ]
+      }
+    }
+  ]
+}
