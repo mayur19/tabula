@@ -6,7 +6,11 @@ import (
 	"encoding/json"
 	"errors"
 	"log"
+	"mime"
+	"net"
 	"net/http"
+	"net/url"
+	"strings"
 	"time"
 
 	"tabula/internal/conformance"
@@ -42,7 +46,49 @@ func (s *Server) Handler() http.Handler {
 	if s.web != "" {
 		mux.Handle("/", http.FileServer(http.Dir(s.web)))
 	}
-	return mux
+	return localOnly(mux)
+}
+
+// localOnly rejects requests that did not come from a page served by this
+// server on a loopback host. Checking Host defeats DNS rebinding, checking
+// Origin blocks cross-site requests, and requiring a JSON content type on
+// API writes stops plain HTML form posts.
+func localOnly(next http.Handler) http.Handler {
+	return http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		if !isLoopbackHost(r.Host) {
+			writeError(w, http.StatusForbidden, "FORBIDDEN_HOST", "host not allowed")
+			return
+		}
+		if origin := r.Header.Get("Origin"); origin != "" {
+			u, err := url.Parse(origin)
+			if err != nil || u.Host != r.Host {
+				writeError(w, http.StatusForbidden, "FORBIDDEN_ORIGIN", "origin not allowed")
+				return
+			}
+		}
+		if r.Method == http.MethodPost && strings.HasPrefix(r.URL.Path, "/api/") {
+			mt, _, err := mime.ParseMediaType(r.Header.Get("Content-Type"))
+			if err != nil || mt != "application/json" {
+				writeError(w, http.StatusUnsupportedMediaType, "UNSUPPORTED_MEDIA_TYPE", "content type must be application/json")
+				return
+			}
+		}
+		next.ServeHTTP(w, r)
+	})
+}
+
+// isLoopbackHost reports whether a Host header names this machine.
+func isLoopbackHost(hostport string) bool {
+	host := hostport
+	if h, _, err := net.SplitHostPort(hostport); err == nil {
+		host = h
+	}
+	host = strings.Trim(host, "[]")
+	if strings.EqualFold(host, "localhost") {
+		return true
+	}
+	ip := net.ParseIP(host)
+	return ip != nil && ip.IsLoopback()
 }
 
 // ModelInfo is the response of GET /api/model.

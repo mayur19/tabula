@@ -110,3 +110,47 @@ func TestMethodChecks(t *testing.T) {
 		t.Fatalf("GET /api/query: %d", resp.StatusCode)
 	}
 }
+
+func TestLocalOnlyGuard(t *testing.T) {
+	ts := server(t)
+	cases := []struct {
+		name   string
+		method string
+		host   string
+		origin string
+		ctype  string
+		want   int
+	}{
+		{"rebound host", http.MethodGet, "evil.example:8080", "", "", http.StatusForbidden},
+		{"foreign origin", http.MethodPost, "", "http://evil.example", "application/json", http.StatusForbidden},
+		{"form post", http.MethodPost, "", "", "text/plain", http.StatusUnsupportedMediaType},
+		{"localhost name", http.MethodGet, "localhost:1", "", "", http.StatusOK},
+	}
+	for _, c := range cases {
+		path := "/api/model"
+		if c.method == http.MethodPost {
+			path = "/api/query"
+		}
+		req, err := http.NewRequest(c.method, ts.URL+path, strings.NewReader(`{}`))
+		if err != nil {
+			t.Fatal(err)
+		}
+		if c.host != "" {
+			req.Host = c.host
+		}
+		if c.origin != "" {
+			req.Header.Set("Origin", c.origin)
+		}
+		if c.ctype != "" {
+			req.Header.Set("Content-Type", c.ctype)
+		}
+		resp, err := http.DefaultClient.Do(req)
+		if err != nil {
+			t.Fatal(err)
+		}
+		resp.Body.Close()
+		if resp.StatusCode != c.want {
+			t.Errorf("%s: got %d, want %d", c.name, resp.StatusCode, c.want)
+		}
+	}
+}
