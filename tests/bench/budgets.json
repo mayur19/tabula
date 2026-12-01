@@ -1,0 +1,27 @@
+{
+  "comment": "Query time budgets for the generated retail model. Times are the median of the timed runs on a 4-core machine with 16 GB of memory, measured after one warm-up run, with the result cache disabled unless the query sets cache=true. See SPEC section 12.2.",
+  "rows": 10000000,
+  "seed": 20240101,
+  "runs": 5,
+  "queries": [
+    {"id": "B01", "task": "T-704", "title": "grand total over every fact row", "evaluate": "SUM(Sales[Amount])", "budgetMs": 10},
+    {"id": "B02", "task": "T-704", "title": "row count under a selective fact filter", "evaluate": "COUNTROWS(Sales)", "filters": [{"column": "Sales[StoreKey]", "values": [17]}], "budgetMs": 15},
+    {"id": "B03", "task": "T-705", "title": "fact-column group-by under a multi-value filter", "evaluate": "SUM(Sales[Amount])", "groupBy": ["Sales[StoreKey]"], "filters": [{"column": "Sales[Qty]", "values": [1, 2, 3]}], "budgetMs": 80},
+    {"id": "B04", "task": "T-706", "title": "group by a dimension attribute", "evaluate": "[Total]", "groupBy": ["Product[Category]"], "budgetMs": 120},
+    {"id": "B05", "task": "T-706", "title": "month totals for one year", "evaluate": "[Total]", "groupBy": ["Date[Month]"], "filters": [{"column": "Date[Year]", "values": [2023]}], "budgetMs": 100},
+    {"id": "B06", "task": "T-706", "title": "share of total across two dimensions", "evaluate": "DIVIDE([Total], CALC([Total], ALL(Store)))", "groupBy": ["Store[Region]", "Product[Category]"], "budgetMs": 250},
+    {"id": "B07", "task": "T-705", "title": "distinct customers per region", "evaluate": "DISTINCTCOUNT(Sales[CustomerKey])", "groupBy": ["Store[Region]"], "budgetMs": 300},
+    {"id": "B08", "task": "T-707", "title": "year to date by month over five years", "evaluate": "CALC([Total], YEARTODATE(Date[Date]))", "groupBy": ["Date[Year]", "Date[Month]"], "budgetMs": 250},
+    {"id": "B09", "task": "T-708", "title": "iterator with context transition over 2,000 products", "evaluate": "SUMX(Product, [Total])", "budgetMs": 200},
+    {"id": "B10", "task": "T-703", "title": "repeat of B04 served from the result cache", "evaluate": "[Total]", "groupBy": ["Product[Category]"], "cache": true, "budgetMs": 5}
+  ],
+  "memory": {
+    "task": "T-117",
+    "maxBytesPerFactRow": 16,
+    "minCompressionRatio": 4.5
+  },
+  "load": {
+    "task": "T-709",
+    "maxMs": 3000
+  }
+}
