@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Tabula</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <h1>Tabula</h1>
+    <span id="model-name" class="muted"></span>
+  </header>
+  <main>
+    <aside id="fields" aria-label="Model fields"></aside>
+    <section id="canvas">
+      <form id="query-form">
+        <label>Expression
+          <textarea id="expr" rows="3" spellcheck="false">SUM(Sales[Amount])</textarea>
+        </label>
+        <label>Group by <span class="muted">(comma-separated, e.g. Sales[StoreKey])</span>
+          <input id="group-by" type="text" spellcheck="false">
+        </label>
+        <button type="submit">Run</button>
+        <span id="status" class="muted" role="status"></span>
+      </form>
+      <div id="visual" class="visual"></div>
+    </section>
+  </main>
+  <script type="module" src="dist/main.js"></script>
+</body>
+</html>

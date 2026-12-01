@@ -1,0 +1,14 @@
+{
+  "name": "tabula-canvas",
+  "version": "0.1.0",
+  "private": true,
+  "license": "MIT",
+  "description": "Thin report canvas for the Tabula engine",
+  "scripts": {
+    "build": "tsc -p .",
+    "watch": "tsc -p . --watch"
+  },
+  "devDependencies": {
+    "typescript": "^5.4.0"
+  }
+}
